@@ -1,0 +1,15 @@
+from pydantic import BaseModel
+from typing import List
+
+class OrderItem(BaseModel):
+    product_id: str
+    quantity: int
+
+class OrderCreate(BaseModel):
+    user_id: str
+    items: List[OrderItem]
+    total_amount: float
+
+class OrderResponse(OrderCreate):
+    id: str
+    payment_status: str
